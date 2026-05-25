@@ -1,0 +1,33 @@
+services:
+  unstructured:
+    build:
+      context: .
+      dockerfile: docker/unstructured/Dockerfile
+    container_name: unstructured_poc
+    volumes:
+      - ./docs:/workspace/docs
+      - ./scripts:/workspace/scripts:ro
+    working_dir: /workspace
+    command: ["bash", "-lc", "uv run --frozen python -V && ls -la /workspace/docs"]
+
+  docling:
+    build:
+      context: .
+      dockerfile: docker/docling/Dockerfile
+    container_name: docling_poc
+    volumes:
+      - ./docs:/workspace/docs
+      - ./scripts:/workspace/script:ro
+    working_dir: /workspace
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    command: ["bash", "-lc", "uv run --frozen python -V && (nvidia-smi || true) && ls -la /workspace/docs"]
+

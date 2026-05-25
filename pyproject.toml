@@ -1,0 +1,21 @@
+[project]
+name = "poc"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = []
+
+[dependency-groups]
+host = [
+  "markitdown[pdf]",
+]
+
+unstructured = [
+  "unstructured",
+]
+
+docling = [
+  "docling",
+]
+
